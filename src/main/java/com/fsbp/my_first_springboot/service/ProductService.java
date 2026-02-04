@@ -1,10 +1,10 @@
 package com.fsbp.my_first_springboot.service;
 
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import com.fsbp.my_first_springboot.exception.ResourceNotFoundException;
 import com.fsbp.my_first_springboot.model.Product;
 import com.fsbp.my_first_springboot.repository.ProductRepository;
 
@@ -21,8 +21,9 @@ public class ProductService {
         return productRepository.findAll();
     }
 
-    public Optional<Product> searchById(Long id) {
-        return productRepository.findById(id);
+    public Product searchById(Long id) {
+        return productRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found with ID: " + id));
     }
 
     public Product saveProduct(Product product) {
@@ -30,6 +31,10 @@ public class ProductService {
     }
 
     public void deleteProduct(Long id) {
+        
+        if (!productRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Product not found with ID: " + id);
+        }
         productRepository.deleteById(id);
     }
 }
