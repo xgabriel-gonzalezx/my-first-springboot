@@ -33,10 +33,9 @@ public class ProductController {
     }
     
     @GetMapping("/{id}")
-    public ResponseEntity<Product> searchProduct(@PathVariable Long id) {
-        return productService.searchById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    public ResponseEntity<?> searchProduct(@PathVariable Long id) {
+        Product product = productService.searchById(id);
+        return ResponseEntity.ok(product);
     }
     
     @PostMapping
