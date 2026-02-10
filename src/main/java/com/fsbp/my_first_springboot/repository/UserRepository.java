@@ -4,7 +4,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import com.fsbp.my_first_springboot.model.User;
-import java.util.List;
 import java.util.Optional;
 
 
